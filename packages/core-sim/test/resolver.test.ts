@@ -181,10 +181,11 @@ describe('BattleResolver determinism', () => {
     expect(r1.events).toEqual(r2.events);
   });
 
-  it('timer expiry uses HP tie-break', () => {
+  it('timer expiry uses HP tie-break without reaching each other', () => {
+    // Grid chetlarida joylashtirilgan, range 0: 10 tick ichida uchrasha olmaydi.
     const units: UnitState[] = [
       mkUnit({ unitId: 'a1', ownerId: 'A', hp: 50, maxHp: 50, x: 0, y: 0, range: 0 }),
-      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 80, maxHp: 80, x: 10, y: 0, range: 0 }),
+      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 80, maxHp: 80, x: 19, y: 11, range: 0 }),
     ];
     const r = new BattleResolver(
       { ...config, maxTicks: 10 },
@@ -197,7 +198,7 @@ describe('BattleResolver determinism', () => {
   it('equal HP and equal unit count yields DRAW', () => {
     const units: UnitState[] = [
       mkUnit({ unitId: 'a1', ownerId: 'A', hp: 50, maxHp: 50, x: 0, y: 0, range: 0 }),
-      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 50, maxHp: 50, x: 10, y: 0, range: 0 }),
+      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 50, maxHp: 50, x: 19, y: 11, range: 0 }),
     ];
     const r = new BattleResolver(
       { ...config, maxTicks: 10 },
@@ -211,7 +212,7 @@ describe('BattleResolver determinism', () => {
     const units: UnitState[] = [
       mkUnit({ unitId: 'a1', ownerId: 'A', hp: 25, x: 0, y: 0, range: 0 }),
       mkUnit({ unitId: 'a2', ownerId: 'A', hp: 25, x: 1, y: 0, range: 0 }),
-      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 50, x: 10, y: 0, range: 0 }),
+      mkUnit({ unitId: 'b1', ownerId: 'B', hp: 50, x: 19, y: 11, range: 0 }),
     ];
     const r = new BattleResolver(
       { ...config, maxTicks: 10 },
