@@ -1,0 +1,37 @@
+[
+  {
+    "id": "empire",
+    "displayName": "Sunward Empire",
+    "description": "Disciplined human legions. Infantry hold the line while archers rain steel.",
+    "roleBonus": {
+      "melee": { "hpMul": 1.1 },
+      "ranged": { "damageMul": 1.05 }
+    }
+  },
+  {
+    "id": "high_elves",
+    "displayName": "Sunward Elves",
+    "description": "Ancient archers and storm-callers strike from afar with lethal precision.",
+    "roleBonus": {
+      "ranged": { "damageMul": 1.15, "rangeMul": 1.15 },
+      "melee": { "speedMul": 1.1 }
+    }
+  },
+  {
+    "id": "orcs",
+    "displayName": "Ashclan Orcs",
+    "description": "Brutal warbands that thrive in close combat. Giants grow monstrously tough.",
+    "roleBonus": {
+      "melee": { "damageMul": 1.15 },
+      "siege": { "hpMul": 1.2, "speedMul": 0.9 }
+    }
+  },
+  {
+    "id": "dwarves",
+    "displayName": "Deepforge Kin",
+    "description": "Iron-clad defenders and spear walls that break cavalry charges.",
+    "roleBonus": {
+      "melee": { "hpMul": 1.2, "damageMul": 1.1 }
+    }
+  }
+]
