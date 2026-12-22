@@ -95,6 +95,7 @@ describe('protocol parsing', () => {
     const res = parseClientMsg({
       t: 'deploy_submit',
       matchId: 'm1',
+      playerId: 'p1',
       seedEcho: 'seed',
       placements: [{ unitInstanceId: 'u1', archetypeId: 'infantry', x: 'bad', y: 1 }],
       hmac: 'abc',
@@ -199,6 +200,7 @@ describe('MatchHandler queue and deployment', () => {
     handler.handleMessage('p1', {
       t: 'deploy_submit',
       matchId,
+      playerId: 'p1',
       seedEcho: seed,
       placements: p1Placements,
       hmac: p1Hmac,
@@ -209,6 +211,7 @@ describe('MatchHandler queue and deployment', () => {
     handler.handleMessage('p2', {
       t: 'deploy_submit',
       matchId,
+      playerId: 'p2',
       seedEcho: seed,
       placements: p2Placements,
       hmac: p2Hmac,
@@ -245,6 +248,7 @@ describe('MatchHandler queue and deployment', () => {
     handler.handleMessage('p1', {
       t: 'deploy_submit',
       matchId,
+      playerId: 'p1',
       seedEcho: seed,
       placements,
       hmac: 'badhmac',
@@ -281,11 +285,11 @@ describe('MatchHandler disconnect and AI takeover', () => {
     const match = handler.getMatch(matchId);
     expect(match).toBeTruthy();
 
-    // Accept deployments to enter battle phase
     const p1Placements = [{ unitInstanceId: 'u1', archetypeId: 'infantry', x: 1, y: 1 }];
     handler.handleMessage('p1', {
       t: 'deploy_submit',
       matchId,
+      playerId: 'p1',
       seedEcho: seed,
       placements: p1Placements,
       hmac: signDeployment(SECRET, matchId, seed, p1Placements),
@@ -294,6 +298,7 @@ describe('MatchHandler disconnect and AI takeover', () => {
     handler.handleMessage('p2', {
       t: 'deploy_submit',
       matchId,
+      playerId: 'p2',
       seedEcho: seed,
       placements: p2Placements,
       hmac: signDeployment(SECRET, matchId, seed, p2Placements),
