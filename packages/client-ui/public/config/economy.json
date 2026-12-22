@@ -1,0 +1,12 @@
+{
+  "maxUnitsPerArmy": 15,
+  "grid": { "width": 20, "height": 12, "allowedMaxY": 5 },
+  "economy": {
+    "winGoldOnline": 150,
+    "loseGoldOnline": 20,
+    "winGoldOfflineMin": 100,
+    "winGoldOfflineMax": 200,
+    "loseGoldOfflineMin": 20,
+    "loseGoldOfflineMax": 50
+  }
+}
