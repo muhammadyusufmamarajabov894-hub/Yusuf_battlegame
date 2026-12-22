@@ -1,0 +1,70 @@
+[
+  {
+    "id": "kings",
+    "displayName": "Kings",
+    "hp": 260,
+    "damage": 28,
+    "attackSpeed": 8,
+    "range": 1,
+    "moveSpeed": 900,
+    "armor": 8,
+    "cost": 2,
+    "footprint": { "w": 2, "h": 2 },
+    "role": "support",
+    "clanId": "empire"
+  },
+  {
+    "id": "infantry",
+    "displayName": "Infantry",
+    "hp": 180,
+    "damage": 14,
+    "attackSpeed": 6,
+    "range": 1,
+    "moveSpeed": 1000,
+    "armor": 3,
+    "cost": 1,
+    "footprint": { "w": 1, "h": 1 },
+    "role": "melee"
+  },
+  {
+    "id": "heavy_infantry",
+    "displayName": "Heavy Infantry",
+    "hp": 320,
+    "damage": 18,
+    "attackSpeed": 8,
+    "range": 1,
+    "moveSpeed": 700,
+    "armor": 8,
+    "cost": 1,
+    "footprint": { "w": 2, "h": 2 },
+    "role": "melee"
+  },
+  {
+    "id": "archer",
+    "displayName": "Archer",
+    "hp": 81,
+    "damage": 16,
+    "attackSpeed": 7,
+    "range": 5,
+    "moveSpeed": 950,
+    "armor": 1,
+    "cost": 2,
+    "footprint": { "w": 1, "h": 1 },
+    "role": "ranged"
+  },
+  {
+    "id": "cavalry",
+    "displayName": "Cavalry",
+    "hp": 220,
+    "damage": 22,
+    "attackSpeed": 7,
+    "range": 1,
+    "moveSpeed": 1400,
+    "armor": 4,
+    "cost": 1,
+    "footprint": { "w": 2, "h": 2 },
+    "role": "melee"
+  },
+  {
+    "id": "wizards",
+    "displayName
