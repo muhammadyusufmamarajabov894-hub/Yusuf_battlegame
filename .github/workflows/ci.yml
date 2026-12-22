@@ -14,12 +14,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+          # cache: npm  <-- OLIB TASHLANDI (lock fayl yo'qligi sababli xato berardi)
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build core-sim
+      - name: Build core-sim first
         run: npm run -w @ironbanner/core-sim build
 
       - name: Typecheck core-sim
