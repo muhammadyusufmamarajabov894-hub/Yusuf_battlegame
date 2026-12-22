@@ -5,7 +5,6 @@ import {
   DeterministicRng,
 } from '@ironbanner/core-sim';
 import type {
-  BattleEvent,
   BattleOutcome,
   BattleResult,
   ClanId,
@@ -20,8 +19,6 @@ import type {
   MatchMode,
   MatchPhase,
   MatchResultMsg,
-  PlayerInfo,
-  RewardBreakdown,
   ServerMsg,
 } from './protocol';
 
@@ -76,7 +73,7 @@ export interface MatchState {
   teams: Map<string, string[]>;
   result: BattleResult | null;
   finalUnits: UnitState[];
-  rewardSummary: Record<string, RewardBreakdown>;
+  rewardSummary: Record<string, number>;
 }
 
 const MAX_TEAM_SIZE: Record<MatchMode, number> = {
@@ -239,37 +236,31 @@ export class MatchHandler {
   private handleDeploySubmit(msg: Extract<ClientMsg, { t: 'deploy_submit' }>): void {
     const match = this.matches.get(msg.matchId);
     if (!match) {
-      this.sendFn(msg.matchId, { t: 'error', code: 'NO_MATCH', message: 'Match not found.' });
+      this.sendFn(msg.playerId, { t: 'error', code: 'NO_MATCH', message: 'Match not found.' });
       return;
     }
     if (match.phase !== 'deployment') {
-      this.sendFn(msg.matchId, { t: 'error', code: 'WRONG_PHASE', message: 'Not in deployment phase.' });
+      this.sendFn(msg.playerId, { t: 'error', code: 'WRONG_PHASE', message: 'Not in deployment phase.' });
       return;
     }
     if (msg.seedEcho !== match.seed) {
-      this.sendFn(msg.matchId, { t: 'error', code: 'SEED_MISMATCH', message: 'Seed mismatch.' });
+      this.sendFn(msg.playerId, { t: 'error', code: 'SEED_MISMATCH', message: 'Seed mismatch.' });
       return;
     }
 
-    const playerEntry = [...match.players.values()].find(
-      (p) => !p.deploymentAccepted && this.verifyDeploySignature(match, msg)
-    );
-    const player =
-      playerEntry ??
-      [...match.players.values()].find((p) => p.connected && !p.deploymentAccepted);
-
+    const player = match.players.get(msg.playerId);
     if (!player) {
-      this.sendFn(msg.matchId, {
-        t: 'error',
-        code: 'NO_DEPLOY_PLAYER',
-        message: 'No pending deployment slot.',
-      });
+      this.sendFn(msg.playerId, { t: 'error', code: 'NO_PLAYER', message: 'Player not in match.' });
+      return;
+    }
+    if (player.deploymentAccepted) {
+      this.sendFn(msg.playerId, { t: 'error', code: 'ALREADY_DEPLOYED', message: 'Deployment already accepted.' });
       return;
     }
 
     const hmacOk = this.guard.verifyDeploy(match.matchId, match.seed, msg.placements, msg.hmac);
     if (!hmacOk) {
-      this.sendFn(msg.matchId, {
+      this.sendFn(msg.playerId, {
         t: 'error',
         code: 'BAD_HMAC',
         message: 'Invalid deployment signature.',
@@ -285,7 +276,7 @@ export class MatchHandler {
     const validator = new DeploymentValidator(this.config.archetypes, this.config.maxUnitsPerArmy);
     const validation = validator.validate(msg.placements, grid);
     if (!validation.valid) {
-      this.sendFn(msg.matchId, {
+      this.sendFn(msg.playerId, {
         t: 'error',
         code: validation.code,
         message: validation.message,
@@ -307,13 +298,6 @@ export class MatchHandler {
     }
   }
 
-  private verifyDeploySignature(
-    match: MatchState,
-    msg: Extract<ClientMsg, { t: 'deploy_submit' }>
-  ): boolean {
-    return this.guard.verifyDeploy(match.matchId, match.seed, msg.placements, msg.hmac);
-  }
-
   private handleBattleTick(msg: Extract<ClientMsg, { t: 'battle_tick' }>): void {
     const match = this.matches.get(msg.matchId);
     if (!match || match.phase !== 'battle') {
@@ -324,8 +308,6 @@ export class MatchHandler {
       });
       return;
     }
-    // Client sends snapshots only for telemetry; server owns truth.
-    // Validate tick monotonicity and ignore future ticks.
     if (msg.tick < 0 || msg.tick > match.maxTicks) {
       this.sendFn(msg.matchId, {
         t: 'error',
@@ -480,11 +462,6 @@ export class MatchHandler {
 
     const hpByPlayer: Record<string, number> = {};
     for (const p of match.players.values()) hpByPlayer[p.playerId] = 0;
-    const alive = new Map<string, UnitState>();
-    for (const u of units) alive.set(u.unitId, { ...u });
-
-    // Recompute per-player remaining HP from result events is complex;
-    // use total HP from units that survived by replaying no-damage baseline.
     for (const p of match.players.values()) {
       const owned = units.filter((u) => u.ownerId === p.playerId && u.alive);
       hpByPlayer[p.playerId] = owned.reduce((sum, u) => sum + u.hp, 0);
@@ -538,7 +515,7 @@ export class MatchHandler {
 
     const rewards: Record<string, RewardBreakdown> = {};
     for (const p of match.players.values()) {
-      const won = result.winnerId === p.playerId || result.outcome === 'DRAW' && false;
+      const won = result.winnerId === p.playerId;
       rewards[p.playerId] = {
         gold: won ? this.rewardWinGold : this.rewardLoseGold,
         ratingDelta: won ? 1 : 0,
