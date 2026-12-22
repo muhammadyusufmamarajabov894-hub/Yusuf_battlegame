@@ -476,7 +476,7 @@ export class MatchHandler {
       hpByPlayer,
       replayHash: result.replayHash,
     });
-
+  }
 
   private buildBattleUnits(match: MatchState): UnitState[] {
     const units: UnitState[] = [];
