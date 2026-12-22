@@ -67,4 +67,56 @@
   },
   {
     "id": "wizards",
-    "displayName
+    "displayName": "Wizards",
+    "hp": 90,
+    "damage": 32,
+    "attackSpeed": 12,
+    "range": 4,
+    "moveSpeed": 850,
+    "armor": 0,
+    "cost": 1,
+    "footprint": { "w": 1, "h": 1 },
+    "role": "ranged",
+    "clanId": "high_elves"
+  },
+  {
+    "id": "spearmen",
+    "displayName": "Spearmen",
+    "hp": 150,
+    "damage": 15,
+    "attackSpeed": 6,
+    "range": 2,
+    "moveSpeed": 950,
+    "armor": 2,
+    "cost": 2,
+    "footprint": { "w": 1, "h": 1 },
+    "role": "melee"
+  },
+  {
+    "id": "giant",
+    "displayName": "Giant",
+    "hp": 700,
+    "damage": 45,
+    "attackSpeed": 14,
+    "range": 1,
+    "moveSpeed": 600,
+    "armor": 6,
+    "cost": 1,
+    "footprint": { "w": 3, "h": 3 },
+    "role": "siege",
+    "clanId": "dwarves"
+  },
+  {
+    "id": "dragons",
+    "displayName": "Dragons",
+    "hp": 520,
+    "damage": 60,
+    "attackSpeed": 12,
+    "range": 3,
+    "moveSpeed": 1500,
+    "armor": 5,
+    "cost": 0,
+    "footprint": { "w": 3, "h": 3 },
+    "role": "flying"
+  }
+]
