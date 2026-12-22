@@ -51,6 +51,7 @@ export interface QueueLeaveMsg {
 export interface DeploySubmitMsg {
   t: 'deploy_submit';
   matchId: string;
+  playerId: string;
   seedEcho: string;
   placements: Placement[];
   hmac: string;
@@ -276,11 +277,15 @@ export function parseClientMsg(raw: unknown): ParseResult<ClientMsg> {
 
     case 'deploy_submit': {
       const matchId = raw['matchId'];
+      const playerId = raw['playerId'];
       const seedEcho = raw['seedEcho'];
       const placements = raw['placements'];
       const hmac = raw['hmac'];
       if (!isString(matchId)) {
         return { ok: false, code: 'INVALID_MATCH', message: 'matchId required.' };
+      }
+      if (!isString(playerId)) {
+        return { ok: false, code: 'INVALID_PLAYER', message: 'playerId required.' };
       }
       if (!isString(seedEcho)) {
         return { ok: false, code: 'INVALID_SEED', message: 'seedEcho required.' };
@@ -296,6 +301,7 @@ export function parseClientMsg(raw: unknown): ParseResult<ClientMsg> {
         value: {
           t: 'deploy_submit',
           matchId,
+          playerId,
           seedEcho,
           placements: placements as Placement[],
           hmac,
