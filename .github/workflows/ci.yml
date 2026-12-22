@@ -7,17 +7,15 @@ on:
     branches: [ main ]
 
 jobs:
-  core-sim:
+  verify:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/core-sim
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci || npm install
-      - run: npm run typecheck
-      - run: npm test
-        
+          node-version: 22
+      - run: npm install
+      - run: npm run -w @ironbanner/core-sim typecheck
+      - run: npm run -w @ironbanner/core-sim test
+      - run: npm run -w @ironbanner/client-ui typecheck
+      - run: npm run -w @ironbanner/client-ui build
