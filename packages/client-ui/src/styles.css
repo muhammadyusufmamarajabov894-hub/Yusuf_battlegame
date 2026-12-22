@@ -34,7 +34,7 @@ body {
   color: var(--text);
   font-family: 'Georgia', 'Times New Roman', serif;
   user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 #app-root {
@@ -50,6 +50,7 @@ body {
   height: 100%;
   display: block;
   background: radial-gradient(circle at 50% 40%, #1a1a24 0%, #0b0b10 70%);
+  pointer-events: none;
 }
 
 .hud-root {
@@ -57,7 +58,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10;
+  z-index: 30;
   pointer-events: none;
 }
 
@@ -68,6 +69,7 @@ body {
   display: flex;
   flex-direction: column;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .screen-root > * {
@@ -166,6 +168,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .btn:active {
@@ -220,6 +224,7 @@ body {
 /* ---------- Main Hub ---------- */
 .hub-layout {
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(180px, 260px) 1fr minmax(180px, 280px);
   gap: 10px;
@@ -232,6 +237,9 @@ body {
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  min-height: 0;
 }
 
 .hub-title {
@@ -254,6 +262,9 @@ body {
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  min-height: 0;
 }
 
 .hub-center {
@@ -262,6 +273,7 @@ body {
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 12px;
+  min-height: 0;
 }
 
 .hub-camp-hint {
@@ -276,6 +288,7 @@ body {
 /* ---------- Lobby ---------- */
 .lobby-layout {
   flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(160px, 240px) 1fr;
   gap: 10px;
@@ -288,6 +301,9 @@ body {
   flex-direction: column;
   gap: 8px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  min-height: 0;
 }
 
 .lobby-item {
@@ -304,6 +320,8 @@ body {
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .lobby-item.active {
@@ -323,6 +341,9 @@ body {
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  min-height: 0;
 }
 
 .lobby-detail h2 {
@@ -367,6 +388,7 @@ body {
 /* ---------- Deployment ---------- */
 .deploy-layout {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: calc(64px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
@@ -398,6 +420,8 @@ body {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
 }
 
 .palette-card {
@@ -416,6 +440,8 @@ body {
   gap: 4px;
   cursor: pointer;
   flex-shrink: 0;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .palette-card.selected {
@@ -431,6 +457,7 @@ body {
 /* ---------- Battle ---------- */
 .battle-layout {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: calc(64px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
@@ -448,6 +475,8 @@ body {
 .battle-log {
   max-height: 120px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   font-size: 11px;
   color: var(--text-dim);
   font-family: monospace;
@@ -459,6 +488,7 @@ body {
 /* ---------- Rankings / Soldiers ---------- */
 .list-layout {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   padding: calc(64px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
@@ -468,7 +498,10 @@ body {
 
 .list-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -537,32 +570,41 @@ body {
 @media (orientation: portrait) {
   .hub-layout {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto auto;
     overflow-y: auto;
-  }
-
-  .hub-center {
-    order: 1;
-    min-height: 140px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    align-content: start;
   }
 
   .hub-left {
+    order: 1;
+    overflow-y: visible;
+  }
+
+  .hub-center {
     order: 2;
+    min-height: 80px;
   }
 
   .hub-right {
     order: 3;
+    overflow-y: visible;
   }
 
   .lobby-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 
   .lobby-list {
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
+    touch-action: pan-x;
   }
 
   .lobby-item {
