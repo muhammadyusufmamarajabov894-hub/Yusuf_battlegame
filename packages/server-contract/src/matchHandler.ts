@@ -189,12 +189,16 @@ export class MatchHandler {
           if (!p.connected && !p.aiControlled && p.disconnectAtMs !== null) {
             if (now - p.disconnectAtMs >= this.disconnectGraceMs) {
               p.aiControlled = true;
-              this.broadcast(match.matchId, {
-                t: 'ai_takeover',
-                matchId: match.matchId,
-                playerId: p.playerId,
-                reason: 'disconnect_timeout',
-              });
+              // Notify only other connected players (not the disconnected player).
+              for (const target of match.players.values()) {
+                if (target.playerId === p.playerId) continue;
+                this.sendFn(target.playerId, {
+                  t: 'ai_takeover',
+                  matchId: match.matchId,
+                  playerId: p.playerId,
+                  reason: 'disconnect_timeout',
+                });
+              }
             }
           }
         }
