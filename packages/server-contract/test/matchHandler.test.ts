@@ -206,7 +206,7 @@ describe('MatchHandler queue and deployment', () => {
       hmac: p1Hmac,
     });
 
-    const p2Placements = [{ unitInstanceId: 'u2', archetypeId: 'infantry', x: 1, y: 8 }];
+    const p2Placements = [{ unitInstanceId: 'u2', archetypeId: 'infantry', x: 2, y: 2 }];
     const p2Hmac = signDeployment(SECRET, matchId, seed, p2Placements);
     handler.handleMessage('p2', {
       t: 'deploy_submit',
@@ -294,7 +294,7 @@ describe('MatchHandler disconnect and AI takeover', () => {
       placements: p1Placements,
       hmac: signDeployment(SECRET, matchId, seed, p1Placements),
     });
-    const p2Placements = [{ unitInstanceId: 'u2', archetypeId: 'infantry', x: 1, y: 8 }];
+    const p2Placements = [{ unitInstanceId: 'u2', archetypeId: 'infantry', x: 2, y: 2 }];
     handler.handleMessage('p2', {
       t: 'deploy_submit',
       matchId,
