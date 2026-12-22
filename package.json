@@ -1,0 +1,11 @@
+{
+  "name": "ironbanner-tactics",
+  "private": true,
+  "workspaces": ["packages/core-sim", "packages/client-ui", "packages/server-contract"],
+  "scripts": {
+    "test": "npm run -w @ironbanner/core-sim test",
+    "typecheck": "npm run -w @ironbanner/core-sim typecheck && npm run -w @ironbanner/client-ui typecheck",
+    "dev:ui": "npm run -w @ironbanner/client-ui dev",
+    "build:ui": "npm run -w @ironbanner/client-ui build"
+  }
+}
