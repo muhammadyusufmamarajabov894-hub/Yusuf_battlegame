@@ -1,11 +1,16 @@
 {
   "name": "ironbanner-tactics",
   "private": true,
-  "workspaces": ["packages/core-sim", "packages/client-ui", "packages/server-contract"],
+  "workspaces": [
+    "packages/core-sim",
+    "packages/client-ui",
+    "packages/server-contract"
+  ],
   "scripts": {
+    "build:core": "npm run -w @ironbanner/core-sim build",
     "test": "npm run -w @ironbanner/core-sim test",
-    "typecheck": "npm run -w @ironbanner/core-sim typecheck && npm run -w @ironbanner/client-ui typecheck",
-    "dev:ui": "npm run -w @ironbanner/client-ui dev",
-    "build:ui": "npm run -w @ironbanner/client-ui build"
+    "typecheck": "npm run build:core && npm run -w @ironbanner/core-sim typecheck && npm run -w @ironbanner/client-ui typecheck",
+    "dev:ui": "npm run build:core && npm run -w @ironbanner/client-ui dev",
+    "build:ui": "npm run build:core && npm run -w @ironbanner/client-ui build"
   }
 }
