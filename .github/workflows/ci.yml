@@ -1,21 +1,23 @@
 name: CI
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+on: [push, pull_request]
 
 jobs:
-  verify:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: npm install
-      - run: npm run -w @ironbanner/core-sim typecheck
-      - run: npm run -w @ironbanner/core-sim test
-      - run: npm run -w @ironbanner/client-ui typecheck
-      - run: npm run -w @ironbanner/client-ui build
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm install
+      - name: Build core-sim first
+        run: npm run -w @ironbanner/core-sim build
+      - name: Typecheck core-sim
+        run: npm run -w @ironbanner/core-sim typecheck
+      - name: Test core-sim
+        run: npm run -w @ironbanner/core-sim test
+      - name: Typecheck client-ui
+        run: npm run -w @ironbanner/client-ui typecheck
+      - name: Build client-ui
+        run: npm run -w @ironbanner/client-ui build
