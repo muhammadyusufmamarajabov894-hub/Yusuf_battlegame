@@ -5,7 +5,6 @@ import {
   DeterministicRng,
 } from '@ironbanner/core-sim';
 import type {
-  BattleOutcome,
   BattleResult,
   ClanId,
   Placement,
@@ -19,6 +18,7 @@ import type {
   MatchMode,
   MatchPhase,
   MatchResultMsg,
+  RewardBreakdown,
   ServerMsg,
 } from './protocol';
 
@@ -73,7 +73,7 @@ export interface MatchState {
   teams: Map<string, string[]>;
   result: BattleResult | null;
   finalUnits: UnitState[];
-  rewardSummary: Record<string, number>;
+  rewardSummary: Record<string, RewardBreakdown>;
 }
 
 const MAX_TEAM_SIZE: Record<MatchMode, number> = {
