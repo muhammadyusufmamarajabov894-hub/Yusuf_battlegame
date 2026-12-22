@@ -14,12 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          # cache: npm  <-- OLIB TASHLANDI (lock fayl yo'qligi sababli xato berardi)
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build core-sim first
+      - name: Build core-sim
         run: npm run -w @ironbanner/core-sim build
 
       - name: Typecheck core-sim
@@ -33,3 +32,9 @@ jobs:
 
       - name: Build client-ui
         run: npm run -w @ironbanner/client-ui build
+
+      - name: Typecheck server-contract
+        run: npm run -w @ironbanner/server-contract typecheck
+
+      - name: Test server-contract
+        run: npm run -w @ironbanner/server-contract test
