@@ -3,8 +3,7 @@
   "private": true,
   "workspaces": [
     "packages/core-sim",
-    "packages/client-ui",
-    "packages/server-contract"
+    "packages/client-ui"
   ],
   "scripts": {
     "build:core": "npm run -w @ironbanner/core-sim build",
