@@ -477,8 +477,6 @@ export class MatchHandler {
       replayHash: result.replayHash,
     });
 
-    this.finalizeBattle(match, now, result);
-  }
 
   private buildBattleUnits(match: MatchState): UnitState[] {
     const units: UnitState[] = [];
